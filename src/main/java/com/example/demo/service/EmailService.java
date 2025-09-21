@@ -61,7 +61,8 @@ public class EmailService {
             mailSender.send(mimeMessage);
 
         } catch (Exception e) {
-            System.err.println("Failed to send email: " + e.getMessage());
+            e.printStackTrace();
+            System.err.println("Failed to send email: " + e.getStackTrace());
         }
     }
 }

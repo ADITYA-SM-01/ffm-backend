@@ -1,11 +1,10 @@
 package com.example.demo.Model;
 
+import com.example.demo.Model.SystemPara;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import java.util.Optional;
 
-@Repository
-public interface SystemParaRepository extends JpaRepository<SystemPara, Long> {
-    List<SystemPara> findByProductId(Long productId);
+public interface SystemParaRepository extends JpaRepository<SystemPara, String> {
+    Optional<SystemPara> findByProductId(String productId);
 }

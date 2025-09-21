@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -13,6 +14,7 @@ import com.example.demo.Model.UserRepository;
 import com.example.demo.service.EmailService;
 import com.example.demo.utils.JwtTokenUtil;
 
+@CrossOrigin(origins = "http://localhost:8080")
 @RestController
 public class RegistrationController {
     
@@ -28,9 +30,11 @@ public class RegistrationController {
     
     @PostMapping(value = "/req/signup", consumes = "application/json")
     public ResponseEntity<String> createUser(@RequestBody User user){
-        
+        if(userRepository.findByUsername(user.getUsername()).isPresent()){
+            return new ResponseEntity<>("Username not available", HttpStatus.BAD_REQUEST);
+        }
         User existingAppUser = userRepository.findByEmail(user.getEmail());
-        
+        System.out.println(existingAppUser);
         if(existingAppUser != null){
             if(existingAppUser.isVerified()){
                 return new ResponseEntity<>("User Already exist and Verified.",HttpStatus.BAD_REQUEST);

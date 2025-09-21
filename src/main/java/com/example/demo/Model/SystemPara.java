@@ -7,18 +7,16 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "system_para")
-@Data                   // generates getters, setters, toString, equals, hashCode
-@NoArgsConstructor      // no-args constructor
-@AllArgsConstructor     // all-args constructor
-@Builder                // builder pattern support
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class SystemPara {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
-    @Column(name = "product_id", nullable = false)
-    private Long productId;
+    @Id
+    @Column(unique = true, nullable = false)  // ensures only one row per productId
+    private String productId;
 
     private Float voltage;
     private Float current;
@@ -26,7 +24,13 @@ public class SystemPara {
     private Float energy;
     private Float battery;
 
-    @Column(name = "timestamp", nullable = false,
-            columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
-    private LocalDateTime timestamp;
+    private Float temperature;
+    private Float humidity;
+    private Float vibration;
+    private Float light;
+    private Float ammonia;
+    private Float co2;
+
+    @Column(name = "timestamp")
+    private LocalDateTime timestamp = LocalDateTime.now();
 }
